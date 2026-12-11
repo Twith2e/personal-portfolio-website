@@ -19,7 +19,7 @@ const HotTakes = () => {
   };
   return (
     <div className="px-5.5 py-5 rounded-[14px] border border-dashed border-line mt-7">
-      <h2 className="font-mono text-accent text-xs">HALF-TIME HOT TAKE</h2>
+      <h2 className="font-mono text-accent-text text-xs">HALF-TIME HOT TAKE</h2>
       <p className="text-foreground my-3.5">{takes[count].hot_take}</p>
       <button
         className="flex items-center gap-2 bg-surface border border-line px-5 h-11 rounded-[10px]"

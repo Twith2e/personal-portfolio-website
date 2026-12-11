@@ -14,7 +14,7 @@ const Hero = () => {
         <div className="">
           <h2 className="text-4xl leading-tight sm:text-5xl lg:text-6xl lg:leading-14 tracking-[-3.5%] font-extrabold">
             I ship code like I play chess:{" "}
-            <span className="text-accent">patiently</span>, with the occasional
+            <span className="text-accent-text">patiently</span>, with the occasional
             sacrifice.
           </h2>
           <p className="text-muted text-[1.25rem] my-7">
@@ -25,7 +25,7 @@ const Hero = () => {
           <div className="flex gap-3.5 items-center">
             <Link
               href="/#projects"
-              className="px-6.5 h-12 rounded-[10px] bg-accent text-background font-bold flex items-center justify-center"
+              className="px-6.5 h-12 rounded-[10px] bg-accent text-accent-foreground font-bold flex items-center justify-center"
             >
               <span>See the highlights</span>
             </Link>

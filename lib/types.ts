@@ -3,7 +3,7 @@ import type { Icon } from "@phosphor-icons/react";
 export type SelectedWork = {
   id: number;
   tag: string;
-  ref: string;
+  notation: string;
   image: string;
   name: string;
   description: string;

@@ -2,31 +2,23 @@
 
 import { selectedWorks } from "@/lib/data";
 import WorkCard from "./WorkCard";
+import SectionHeader from "./SectionHeader";
+import Reveal from "@/components/ui/Reveal";
 
 const Works = () => {
   return (
     <div className="px-3 lg:px-35 pt-24" id="projects">
-      <h2 className="section-heading">SELECTED WORKS</h2>
-      <h3 className="section-subheading">The starting lineup</h3>
-      <p className="section-description">
-        Four projects, ordered like a game: opening, middlegame, endgame, and
-        the one that won me man of the match.
-      </p>
-      <div className="grid lg:grid-cols-2 gap-6 mt-11">
-        {selectedWorks.map((work) => (
-          <WorkCard
-            key={work.id}
-            id={work.id}
-            tag={work.tag}
-            ref={work.ref}
-            image={work.image}
-            name={work.name}
-            description={work.description}
-            witty_comment={work.witty_comment}
-            stack={work.stack}
-            link={work.link}
-            source_code={work.source_code}
-          />
+      <SectionHeader
+        label="SELECTED WORKS"
+        title="The starting lineup"
+        index="02"
+        description="Four projects, ordered like a game: opening, middlegame, endgame, and the one that won me man of the match."
+      />
+      <div className="space-y-8">
+        {selectedWorks.map((work, i) => (
+          <Reveal key={work.id}>
+            <WorkCard {...work} index={i} />
+          </Reveal>
         ))}
       </div>
     </div>

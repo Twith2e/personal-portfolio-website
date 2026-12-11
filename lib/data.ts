@@ -11,7 +11,7 @@ export const selectedWorks: Array<SelectedWork> = [
   {
     id: 1,
     tag: "The Opening",
-    ref: "1. e4",
+    notation: "1. e4",
     image: "/cba.png",
     name: "Core Business/Banking App (NEAT)",
     description:
@@ -36,7 +36,7 @@ export const selectedWorks: Array<SelectedWork> = [
   {
     id: 2,
     tag: "The Middlegame",
-    ref: "14. Nxd5",
+    notation: "14. Nxd5",
     image: "/neatpay.png",
     name: "NeatPay",
     description:
@@ -61,7 +61,7 @@ export const selectedWorks: Array<SelectedWork> = [
   {
     id: 3,
     tag: "The Endgame",
-    ref: "62. Kg2",
+    notation: "62. Kg2",
     image: "/convex.png",
     name: "Convex ERP",
     description:
@@ -98,7 +98,7 @@ export const selectedWorks: Array<SelectedWork> = [
   {
     id: 4,
     tag: "Man of the Match",
-    ref: "1-0",
+    notation: "1-0",
     image: "/tack.png",
     name: "Tack",
     description: "This is a note taking app with an always-on-top feature",

@@ -1,20 +1,28 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
     --background: #f1eee4;
     --foreground: #0e1411;
-    --accent: #f5c842;
+    --accent: #f4bd1c;
+    --accent-foreground: #0e1411;
     --text: #f1eee4;
-    --muted: #a9b3a9;
-    --line: #2a372f;
-    --green: #6fd08c;
-    --surface: #e7e2d4;
+    --accent-text: #7a5c00;
+    --muted: #5b645c;
+    --line: #d6d0bd;
+    --green: #2f9e57;
+    --surface: #f8f5ec;
+    --shadow-card: 0 1px 2px rgb(14 20 17 / 0.06), 0 8px 24px -8px rgb(14 20 17 / 0.12);
+    --shadow-card-hover: 0 2px 4px rgb(14 20 17 / 0.08), 0 18px 36px -12px rgb(14 20 17 / 0.22);
 }
 
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-accent: var(--accent);
+    --color-accent-text: var(--accent-text);
+    --color-accent-foreground: var(--accent-foreground);
     --color-text: var(--text);
     --color-muted: var(--muted);
     --color-line: var(--line);
@@ -24,16 +32,42 @@
     --font-mono: var(--font-jetbrains-mono);
 }
 
+:root {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --background: #0e1411;
+    --foreground: #f1eee4;
+    --accent: #f5c842;
+    --accent-foreground: #0e1411;
+    --accent-text: #f5c842;
+    --text: #f1eee4;
+    --muted: #a9b3a9;
+    --line: #2a372f;
+    --green: #6fd08c;
+    --surface: #151d18;
+    --shadow-card: none;
+    --shadow-card-hover: 0 18px 36px -12px rgb(0 0 0 / 0.6);
+}
+
+/* No-JS fallback: follow the OS until the theme script sets data-theme */
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme]) {
+        color-scheme: dark;
         --background: #0e1411;
         --foreground: #f1eee4;
         --accent: #f5c842;
+        --accent-foreground: #0e1411;
+        --accent-text: #f5c842;
         --text: #f1eee4;
         --muted: #a9b3a9;
         --line: #2a372f;
         --green: #6fd08c;
         --surface: #151d18;
+        --shadow-card: none;
+        --shadow-card-hover: 0 18px 36px -12px rgb(0 0 0 / 0.6);
     }
 }
 
@@ -49,7 +83,7 @@ body {
 }
 
 .section-heading {
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 0.8125rem;
     font-family: var(--font-mono);
 }
@@ -66,12 +100,6 @@ body {
     font-size: 0.75rem;
     color: var(--muted);
     line-height: 1.6875rem;
-}
-
-.dashed-border {
-    --dash: 12 !important; /* dash length */
-    --gap: 8 !important; /* gap length */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' fill='none' rx='12' ry='12' stroke='%23a9b3a9' stroke-width='2' stroke-dasharray='12%2C8' stroke-linecap='square'/%3E%3C/svg%3E") !important;
 }
 
 .anchor {
@@ -116,6 +144,36 @@ a {
     transition: text-shadow 200ms ease;
 }
 
-a:hover {
+[data-theme="dark"] a:hover {
     text-shadow: 0 0 8px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* Subtle paper/noise texture (inspired by ibrahimsalam.com) */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] body::after {
+    opacity: 0.05;
+}
+
+/* Theme switch: a short colour fade, only while switching (lib/theme.ts) */
+:root[data-theme-fade] *,
+:root[data-theme-fade] *::before,
+:root[data-theme-fade] *::after {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow !important;
+    transition-duration: 300ms !important;
+    transition-timing-function: ease !important;
 }
