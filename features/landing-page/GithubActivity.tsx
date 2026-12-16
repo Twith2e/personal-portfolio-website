@@ -58,27 +58,27 @@ const GithubActivity = async () => {
 
             <div className="overflow-x-auto pb-2">
               <div className="w-max">
-                <div className="mb-1.5 flex gap-[3px] font-mono text-[10px] text-muted">
+                <div className="mb-1.5 flex gap-0.75 font-mono text-[10px] text-muted">
                   {data.weeks.map((week, i) => {
                     const first = week.contributionDays[0];
                     const month = first ? new Date(first.date).getUTCMonth() : -1;
                     const prev = data.weeks[i - 1]?.contributionDays[0];
                     const prevMonth = prev ? new Date(prev.date).getUTCMonth() : -1;
                     return (
-                      <span key={i} className="w-[11px] overflow-visible whitespace-nowrap">
+                      <span key={i} className="w-2.75 overflow-visible whitespace-nowrap">
                         {i > 0 && month !== prevMonth ? MONTHS[month] : ""}
                       </span>
                     );
                   })}
                 </div>
-                <div className="flex gap-[3px]" role="img" aria-label={`${data.total} GitHub contributions in the last year`}>
+                <div className="flex gap-0.75" role="img" aria-label={`${data.total} GitHub contributions in the last year`}>
                   {data.weeks.map((week, i) => (
-                    <div key={i} className="flex flex-col gap-[3px]">
+                    <div key={i} className="flex flex-col gap-0.75">
                       {week.contributionDays.map((day) => (
                         <span
                           key={day.date}
                           title={`${day.contributionCount} contribution${day.contributionCount === 1 ? "" : "s"} on ${day.date}`}
-                          className={`size-[11px] rounded-[3px] transition-transform hover:scale-150 ${LEVEL_CLASS[day.contributionLevel]}`}
+                          className={`size-2.75 rounded-[3px] transition-transform hover:scale-150 ${LEVEL_CLASS[day.contributionLevel]}`}
                         />
                       ))}
                     </div>
@@ -100,7 +100,7 @@ const GithubActivity = async () => {
               <div className="flex items-center gap-1.5">
                 <span>Less</span>
                 {(Object.keys(LEVEL_CLASS) as ContributionLevel[]).map((l) => (
-                  <span key={l} className={`size-[11px] rounded-[3px] ${LEVEL_CLASS[l]}`} />
+                  <span key={l} className={`size-2.75 rounded-[3px] ${LEVEL_CLASS[l]}`} />
                 ))}
                 <span>More</span>
               </div>

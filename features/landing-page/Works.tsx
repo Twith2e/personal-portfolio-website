@@ -12,7 +12,7 @@ const Works = () => {
         label="SELECTED WORKS"
         title="The starting lineup"
         index="02"
-        description="Four projects, ordered like a game: opening, middlegame, endgame, and the one that won me man of the match."
+        description="Five projects, ordered like a game: opening, middlegame, endgame, the one that won me man of the match, and a fresh one in extra time."
       />
       <div className="space-y-8">
         {selectedWorks.map((work, i) => (

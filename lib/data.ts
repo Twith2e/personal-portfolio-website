@@ -124,6 +124,26 @@ export const selectedWorks: Array<SelectedWork> = [
     link: "https://github.com/Twith2e/tack/releases/tag/v1.0.0",
     source_code: "https://github.com/Twith2e/tack",
   },
+  {
+    id: 5,
+    tag: "Extra Time",
+    notation: "1. d4",
+    image: "/ricit.png",
+    name: "Ricit",
+    description:
+      "A receipt keeper. Snap a paper receipt and it becomes a clean, itemised record with merchant, date, category and totals. It works offline and syncs when you're back online.",
+    witty_comment: "Every naira accounted for. The ref keeps receipts too.",
+    stack: [
+      { id: 1, name: "React" },
+      { id: 2, name: "TypeScript" },
+      { id: 3, name: "Vite" },
+      { id: 4, name: "Supabase" },
+      { id: 5, name: "Dexie" },
+      { id: 6, name: "TailwindCSS" },
+    ],
+    link: "https://ricit.abdulbasitadebajo.com.ng",
+    source_code: "https://github.com/Twith2e/ricit",
+  },
 ];
 
 export const skills: Array<Skill> = [
