@@ -8,14 +8,26 @@ let settle: number | undefined;
  * the page's colours: it samples them on the switch itself, mid-fade, and would otherwise
  * keep a stale tint.
  */
-export function setTheme(next: Theme) {
+export const systemTheme = (): Theme =>
+  matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
+/**
+ * The site follows the OS theme. A manual pick is saved with the OS theme it was made under
+ * ("dark:light" = dark chosen while the OS was light), and is dropped as soon as the OS theme
+ * changes, so the site goes back to following the system.
+ */
+export function setTheme(next: Theme, { remember = true } = {}) {
   const root = document.documentElement;
   const fade = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (fade) root.dataset.themeFade = "";
   root.dataset.theme = next;
   try {
-    localStorage.setItem("theme", next);
+    if (remember && next !== systemTheme()) {
+      localStorage.setItem("theme", `${next}:${systemTheme()}`);
+    } else {
+      localStorage.removeItem("theme");
+    }
   } catch {}
 
   window.clearTimeout(settle);
@@ -27,4 +39,12 @@ export function setTheme(next: Theme) {
     },
     fade ? FADE_MS + 50 : 0,
   );
+}
+
+/** Follow live OS theme changes; returns a cleanup function. */
+export function followSystemTheme() {
+  const mq = matchMedia("(prefers-color-scheme: dark)");
+  const onChange = () => setTheme(systemTheme(), { remember: false });
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
 }

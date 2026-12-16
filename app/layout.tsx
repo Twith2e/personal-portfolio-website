@@ -33,8 +33,8 @@ export const metadata: Metadata = {
   description: "My portfolio website",
 };
 
-// Runs before paint so the saved (or OS) theme applies without a flash.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}})()`;
+// Runs before paint: follows the OS theme, unless a manual pick was made under the current OS theme (see lib/theme.ts).
+const themeScript = `(function(){try{var d=document.documentElement,sys=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light",s=(localStorage.getItem("theme")||"").split(":"),t=sys;if((s[0]==="light"||s[0]==="dark")&&s[1]===sys){t=s[0]}else{localStorage.removeItem("theme")}d.dataset.theme=t}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
